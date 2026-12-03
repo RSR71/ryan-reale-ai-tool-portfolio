@@ -24,7 +24,7 @@ body.capture #pp{display:none}
 </style>
 </head>
 <body>
-<a id="back-to-portfolio" href="../../index.html" style="font:700 13px Arial,Helvetica,sans-serif;background:#3F2A5C;color:#fff;padding:9px 14px;border-radius:999px;text-decoration:none;align-self:center">&larr; Back to portfolio</a>
+<a id="back-to-portfolio" href="../../projects/flyover.html" style="font:600 14px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;background:#5b3fd6;color:#fff;padding:9px 14px;border-radius:999px;text-decoration:none;align-self:center">&larr; Case study</a>
 <div id="stage">
 <canvas id="c" width="960" height="540"></canvas>
 <img id="photo" alt="">
@@ -315,5 +315,6 @@ buildGround().then(() => {
   } else { document.body.classList.add('capture'); renderAt(parseFloat(new URLSearchParams(location.search).get('t')) || 0); }
 });
 </script>
+<script src="../back.js"></script>
 </body>
 </html>
