@@ -24,21 +24,28 @@
 <div class="statband"><div><b>58,148</b><span>rental buildings checked across the five boroughs</span></div><div><b>38,715</b><span>buildings on the page, with a signal or a loan coming due</span></div><div><b>About 20</b><span>public datasets joined on the tax lot number</span></div><div><b>0</b><span>paid data subscriptions</span></div></div>
 </div></div>
 <div class="wrap narrow"><div class="prose">
-<h2>The problem</h2>
-<p>An owner under pressure (a loan in default, unpaid property tax, mounting violations) has a reason to sell before a broker lists the building. The warning signs are all public, but each one sits on a different government website: deeds and mortgages on one, tax bills on another, housing violations on a third, bank and loan data on federal sites. Checking them by hand takes hours a building, so nobody checks the whole city.</p>
+<h2>Why it was built</h2>
+<p>This was a three-person class project for a graduate course on AI in real estate, built with Claude as the engineering partner. The goal was a tool an acquisitions team could use to find off-market deals: owners with a reason to sell, reached before a broker lists the building and before other buyers are bidding.</p>
+<p>An owner under pressure (a loan in default, unpaid property tax, mounting violations) is more likely to sell, and to negotiate. The warning signs are all public, but each one sits on a different government website: deeds and mortgages on one, tax bills on another, housing violations on a third, bank and loan data on federal sites. Checking them by hand takes hours a building, so nobody checks the whole city.</p>
 <h2>How it works</h2>
 <ol class="flow"><li>Pull public records</li><li class="arr" aria-hidden="true">&rarr;</li><li>Join on the tax lot number</li><li class="arr" aria-hidden="true">&rarr;</li><li>Score signals and stage</li><li class="arr" aria-hidden="true">&rarr;</li><li>Rank against a buy box</li><li class="arr" aria-hidden="true">&rarr;</li><li>Case file with sources</li></ol>
+<h2>What it can do</h2>
 <ul>
-<li><b>One key for everything.</b> Every dataset is joined on the city's tax lot number, so a mortgage, a tax bill and a violation are known to belong to the same building.</li>
-<li><b>Signals stack.</b> A single violation or a loan coming due is not distress. The score rises when financial, regulatory and ownership signals appear on the same building, and each building is placed in a stage from city tax lien to lender-owned.</li>
-<li><b>Every fact is tagged.</b> Each figure is marked recorded, reported, calculated or estimated, and links to the public record it came from. Bank loan maturity dates are not public, so those are labelled as estimates.</li>
-<li><b>Views for different questions.</b> A 3D skyline of the city, a neighborhood comparison, a ranked call list with a buy box, and a case file per building with satellite, lot outline, map and street views.</li>
-<li><b>A person decides.</b> The tool ranks and shows its evidence. Underwriting, the phone call and the investment decision stay with the analyst, who can log each call and keep notes against the building.</li>
+<li><b>Cover the whole city.</b> Every rental building with five or more units in the five boroughs is checked, with rent-stabilized units flagged.</li>
+<li><b>Detect distress from many angles.</b> Tax liens and property tax arrears, city enforcement and forced-repair programs, housing violations and court cases, unpaid building fines, loans in special servicing, sold notes, matured loans, foreclosure filings and lender-owned buildings.</li>
+<li><b>Track the debt.</b> Mortgages and note sales from the city register, reported maturities from HUD and securitized loan filings, and estimated maturities for bank loans, which are not public and are labelled as estimates.</li>
+<li><b>Assess the lender.</b> Bank health from FDIC data, including mergers, failures and commercial real estate exposure relative to capital.</li>
+<li><b>Stage and score every building.</b> Signals stack: one violation or one loan coming due is not distress. Each building gets a stage, from city tax lien to lender-owned, and scores for priority, distress and likelihood of sale.</li>
+<li><b>Rank against a buy box.</b> A call list filtered by borough, size, regulation and loan size, sortable and searchable, with exports for letters and skip tracing.</li>
+<li><b>Show the market.</b> A 3D skyline with one column per building, a timeline of debt coming due by month, and a neighborhood comparison measured per 100 rental buildings.</li>
+<li><b>Build a case file per building.</b> Owner and portfolio, who to call, the loan, a value check, taxes and permits, the reasons it is on the list, and satellite, lot outline, map and street views.</li>
+<li><b>Trace every fact.</b> Each figure is tagged recorded, reported, calculated or estimated and links to the public record it came from.</li>
+<li><b>Work as a light CRM.</b> Log each call and its outcome, keep notes against the building, and move it through a pipeline.</li>
+<li><b>Present itself.</b> A keyboard-driven walkthrough steps through the tool for a live presentation.</li>
 </ul>
+<p>The tool ranks and shows its evidence. Underwriting, the phone call and the investment decision stay with the analyst.</p>
 <figure class="wide"><img src="../assets/img/distress-skyline.jpg" alt="3D map of New York City with one column per rental building, colored by distress stage"><figcaption>The skyline view, December 8, 2026 build. Each column is one building: color is its distress stage, height its priority. All data is public record.</figcaption></figure>
 <figure class="wide"><img src="../assets/img/distress-neighborhoods.jpg" alt="Map and ranked bars of distressed rental buildings per 100 rental buildings by community district" loading="lazy"><figcaption>Distress by neighborhood, measured per 100 rental buildings so small districts are comparable with large ones.</figcaption></figure>
-<h2>My part</h2>
-<p>This was a three-person team project for a graduate course on AI in real estate, built with Claude as the engineering partner. I added the property tax arrears, tax exemption expiry and building permit signals, made the photo pipeline run on Windows as well as Mac, built the four-view property panel with tax lot outlines, and wrote a keyboard-driven walkthrough used for the live presentation.</p>
 <h2>What testing found</h2>
 <p>The first rule for serious tax arrears flagged 2,930 buildings, far too many to be useful. It was catching small and recent balances, so the rule was tightened to require a bill at least a year late, at least $10,000 owed and at least $1,000 a unit, which cut the list to 1,223. A second check found tax exemption end dates were one year late, because the first benefit year had not been counted. The exemption fix is covered by a unit test.</p>
 <p>The code is public: <a href="https://github.com/RSR71/nyc-distress-monitor">github.com/RSR71/nyc-distress-monitor</a>. The data files are not in the repository; the scripts rebuild them from the public sources.</p>
