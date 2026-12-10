@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC multifamily distress monitor | Ryan Reale AI Tool Portfolio</title>
+<meta name="description" content="Ryan Reale AI Tool Portfolio: AI tools and automations for commercial real estate and finance workflows.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">Ryan Reale <span>AI Tool Portfolio</span></a>
+<nav><a href="../index.html#projects">Projects</a><a href="../index.html#approach">Approach</a><a href="https://github.com/RSR71">GitHub</a></nav>
+</div></header>
+
+<div class="phead"><div class="wrap">
+<a class="back" href="../index.html#projects">&larr; All projects</a>
+<p class="eyebrow">December 2026</p>
+<h1>NYC multifamily distress monitor</h1>
+<p class="lead">A sourcing tool for buyers of New York City apartment buildings. It joins free public records for every rental building with five or more units, ranks the owners most likely to need to sell, and gives each building a one-page case file with its sources.</p>
+
+<div class="tags"><span class="tag">Python, standard library only</span><span class="tag">Static page, plain JavaScript</span><span class="tag">NYC Open Data, ACRIS, FDIC, HUD, SEC EDGAR</span><span class="tag">Three-person team project</span></div>
+<div class="statband"><div><b>58,148</b><span>rental buildings checked across the five boroughs</span></div><div><b>38,715</b><span>buildings on the page, with a signal or a loan coming due</span></div><div><b>About 20</b><span>public datasets joined on the tax lot number</span></div><div><b>0</b><span>paid data subscriptions</span></div></div>
+</div></div>
+<div class="wrap narrow"><div class="prose">
+<h2>The problem</h2>
+<p>An owner under pressure (a loan in default, unpaid property tax, mounting violations) has a reason to sell before a broker lists the building. The warning signs are all public, but each one sits on a different government website: deeds and mortgages on one, tax bills on another, housing violations on a third, bank and loan data on federal sites. Checking them by hand takes hours a building, so nobody checks the whole city.</p>
+<h2>How it works</h2>
+<ol class="flow"><li>Pull public records</li><li class="arr" aria-hidden="true">&rarr;</li><li>Join on the tax lot number</li><li class="arr" aria-hidden="true">&rarr;</li><li>Score signals and stage</li><li class="arr" aria-hidden="true">&rarr;</li><li>Rank against a buy box</li><li class="arr" aria-hidden="true">&rarr;</li><li>Case file with sources</li></ol>
+<ul>
+<li><b>One key for everything.</b> Every dataset is joined on the city's tax lot number, so a mortgage, a tax bill and a violation are known to belong to the same building.</li>
+<li><b>Signals stack.</b> A single violation or a loan coming due is not distress. The score rises when financial, regulatory and ownership signals appear on the same building, and each building is placed in a stage from city tax lien to lender-owned.</li>
+<li><b>Every fact is tagged.</b> Each figure is marked recorded, reported, calculated or estimated, and links to the public record it came from. Bank loan maturity dates are not public, so those are labelled as estimates.</li>
+<li><b>Views for different questions.</b> A 3D skyline of the city, a neighborhood comparison, a ranked call list with a buy box, and a case file per building with satellite, lot outline, map and street views.</li>
+<li><b>A person decides.</b> The tool ranks and shows its evidence. Underwriting, the phone call and the investment decision stay with the analyst, who can log each call and keep notes against the building.</li>
+</ul>
+<figure class="wide"><img src="../assets/img/distress-skyline.jpg" alt="3D map of New York City with one column per rental building, colored by distress stage"><figcaption>The skyline view, December 8, 2026 build. Each column is one building: color is its distress stage, height its priority. All data is public record.</figcaption></figure>
+<figure class="wide"><img src="../assets/img/distress-neighborhoods.jpg" alt="Map and ranked bars of distressed rental buildings per 100 rental buildings by community district" loading="lazy"><figcaption>Distress by neighborhood, measured per 100 rental buildings so small districts are comparable with large ones.</figcaption></figure>
+<h2>My part</h2>
+<p>This was a three-person team project for a graduate course on AI in real estate, built with Claude as the engineering partner. I added the property tax arrears, tax exemption expiry and building permit signals, made the photo pipeline run on Windows as well as Mac, built the four-view property panel with tax lot outlines, and wrote a keyboard-driven walkthrough used for the live presentation.</p>
+<h2>What testing found</h2>
+<p>The first rule for serious tax arrears flagged 2,930 buildings, far too many to be useful. It was catching small and recent balances, so the rule was tightened to require a bill at least a year late, at least $10,000 owed and at least $1,000 a unit, which cut the list to 1,223. A second check found tax exemption end dates were one year late, because the first benefit year had not been counted. The exemption fix is covered by a unit test.</p>
+<p>The code is public: <a href="https://github.com/RSR71/nyc-distress-monitor">github.com/RSR71/nyc-distress-monitor</a>. The data files are not in the repository; the scripts rebuild them from the public sources.</p>
+</div></div>
+<div class="wrap narrow"><div class="pnav">
+<a href="leaseiq.html"><small>&larr; Previous</small><b>LeaseIQ: AI lease abstraction</b></a>
+<a class="next" href="property-portfolio.html"><small>Next &rarr;</small><b>Rental property portfolio dashboard</b></a>
+</div></div>
+
+<footer><div class="wrap"><span>Ryan Reale AI Tool Portfolio &middot; <a href="https://www.linkedin.com/in/ryanreale">LinkedIn</a> &middot; <a href="https://github.com/RSR71">GitHub</a></span><span>Demo data is fictional. Names, addresses and figures from real engagements have been removed.</span></div></footer>
+</body>
+</html>
